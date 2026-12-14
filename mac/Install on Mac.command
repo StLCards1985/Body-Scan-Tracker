@@ -1,9 +1,11 @@
 #!/bin/bash
 # One-time setup of the Body Scan Tracker for the current Mac user.
-# Run from Terminal:  bash "/path/to/Install on Mac.command"
+# Run from Terminal:  bash "/path/to/Body-Scan-Tracker/mac/Install on Mac.command"
 set -euo pipefail
 
 SOURCE_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+REPO_DIR="$(dirname "$SOURCE_DIR")"
+ASSETS_DIR="$REPO_DIR/assets"
 APP_DIR="$HOME/Library/Application Support/Body Scan Tracker"
 LAUNCHER="$HOME/Desktop/Update Body Scans.app"
 OLD_LAUNCHER="$HOME/Desktop/Update Body Scans.command"
@@ -33,9 +35,9 @@ apply_icon() {
   local iconset="$BUILD_DIR/icon.iconset" size
   mkdir -p "$iconset" || return 1
   for size in 16 32 128 256 512; do
-    sips -z "$size" "$size" "$SOURCE_DIR/icon-app.png" \
+    sips -z "$size" "$size" "$ASSETS_DIR/icon-app.png" \
       --out "$iconset/icon_${size}x${size}.png" >/dev/null &&
-      sips -z $((size * 2)) $((size * 2)) "$SOURCE_DIR/icon-app.png" \
+      sips -z $((size * 2)) $((size * 2)) "$ASSETS_DIR/icon-app.png" \
         --out "$iconset/icon_${size}x${size}@2x.png" >/dev/null || return 1
   done
   iconutil -c icns "$iconset" -o "$APP/Contents/Resources/applet.icns" || return 1
@@ -60,11 +62,11 @@ if [[ -f "$SOURCE_DIR/config.sh" ]]; then
   cp "$SOURCE_DIR/config.sh" "$APP_DIR/config.sh"
 elif [[ ! -f "$APP_DIR/config.sh" ]]; then
   cp "$SOURCE_DIR/config.example.sh" "$SOURCE_DIR/config.sh"
-  echo "Created config.sh next to this installer."
+  echo "Created mac/config.sh next to this installer."
   echo "Edit SHARE_URL and SCANS_SUBPATH in config.sh, then run this installer again."
   exit 1
 fi
-cp "$SOURCE_DIR/body_scan_tracker.py" "$SOURCE_DIR/requirements.txt" \
+cp "$REPO_DIR/src/body_scan_tracker.py" "$REPO_DIR/requirements.txt" \
   "$SOURCE_DIR/update_body_scans.sh" "$APP_DIR/"
 # Files copied from a download or network share can be flagged by Gatekeeper.
 xattr -dr com.apple.quarantine "$APP_DIR" 2>/dev/null || true
@@ -96,7 +98,7 @@ icon_set="$(osascript -l JavaScript \
         const image = $.NSImage.alloc.initWithContentsOfFile(argv[0]);
         return !image.isNil() && $.NSWorkspace.sharedWorkspace.setIconForFileOptions(image, argv[1], 0);
       }' \
-  "$SOURCE_DIR/icon.png" "$LAUNCHER" 2>/dev/null || true)"
+  "$ASSETS_DIR/icon.png" "$LAUNCHER" 2>/dev/null || true)"
 if [[ "$icon_set" != "true" ]]; then
   echo "Note: could not apply the Desktop icon. Everything else is installed."
 fi

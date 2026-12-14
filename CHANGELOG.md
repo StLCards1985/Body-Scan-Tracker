@@ -6,7 +6,7 @@ The pre-1.0 entries below are **retrospectively numbered development
 milestones**, reconstructed from the project conversation. They were not
 previously published releases or separately versioned builds. Milestones
 describe the progression; the current behavior is documented in
-[FEATURES.md](FEATURES.md).
+[FEATURES.md](docs/FEATURES.md).
 
 ## 1.0 - 2026-12-14
 
@@ -15,6 +15,7 @@ describe the progression; the current behavior is documented in
 - Moved the network share address and scans folder into a local, Git-ignored
   `config.sh`, with `config.example.sh` as a template using a generic address.
 - Prepared the GitHub repository structure, MIT license and README preview.
+- Organized the repository into `src/`, `mac/`, `assets/` and `docs/` folders.
 
 ## 0.5 - 2026-12-12 - Original desktop icon
 

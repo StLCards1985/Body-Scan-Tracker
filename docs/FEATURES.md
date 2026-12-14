@@ -77,7 +77,7 @@ temporary file before replacement; close the workbook before updating.
 
 - macOS with Python 3.10 or later, Excel, access to the QNAP share set in the
   local `config.sh`, and the installed **Update Body Scans** app. See
-  [README.md](README.md) for setup.
+  [README.md](../README.md) for setup.
 - PDF processing is local to the Mac. The reports and workbook remain on the
   configured share; dependency installation requires internet access.
 - The importer supports the observed text-based report layouts, not arbitrary
@@ -87,4 +87,4 @@ temporary file before replacement; close the workbook before updating.
 - Reported body-composition values are estimates. Changes displayed by the
   workbook are differences between reported values, not a health assessment.
 
-See [CHANGELOG.md](CHANGELOG.md) for the release history.
+See [CHANGELOG.md](../CHANGELOG.md) for the release history.
