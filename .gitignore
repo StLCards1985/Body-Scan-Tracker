@@ -1,0 +1,25 @@
+# Personal scan data and generated exports
+*.pdf
+*.xls
+*.xlsx
+*.xlsm
+*.csv
+~$*
+
+# Local network settings (see config.example.sh)
+config.sh
+
+# Local Python environments and generated files
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+
+# macOS and editor files
+.DS_Store
+._*
+*.app/
+.vscode/
+.idea/
